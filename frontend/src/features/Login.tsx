@@ -28,12 +28,16 @@ export default function Login() {
       setUser(user);
       nav("/dashboard", { replace: true });
 } catch (err) {
+  console.error("LOGIN ERROR:", {
+    message: err instanceof Error ? err.message : String(err),
+    code: err && typeof err === "object" && "code" in err
+      ? err.code
+      : "unknown",
+  });
+
   if (axios.isAxiosError(err)) {
     setError(err.response?.data?.message || "Login failed");
-  } else if (
-    err instanceof Error &&
-    "code" in err
-  ) {
+  } else if (err instanceof Error && "code" in err) {
     const code = (err as Error & { code: string }).code;
 
     const messages: Record<string, string> = {
@@ -41,10 +45,10 @@ export default function Login() {
       "auth/user-not-found": "Account not found",
       "auth/wrong-password": "Invalid email or password",
       "auth/too-many-requests": "Too many attempts. Try again later",
-      "auth/network-request-failed": "Network error. Please try again",
+      "auth/network-request-failed": "Firebase network connection failed",
     };
 
-    setError(messages[code] || "Login failed");
+    setError(messages[code] || `${code}: ${err.message}`);
   } else {
     setError(err instanceof Error ? err.message : "Login failed");
   }
