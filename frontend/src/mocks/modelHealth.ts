@@ -1,0 +1,1 @@
+export const modelHealth=[{name:'Fraud classifier',status:'Healthy',latency:'42 ms'},{name:'Anomaly detector',status:'Healthy',latency:'58 ms'},{name:'Sanctions screening',status:'Healthy',latency:'31 ms'}];

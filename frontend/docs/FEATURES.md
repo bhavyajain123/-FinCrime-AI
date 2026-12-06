@@ -1,0 +1,1 @@
+# Feature inventory\nFunctional screens: dashboard, transaction monitoring, alert triage, case management, entity intelligence, network graph, rule management, report exports, audit trail and preferences.

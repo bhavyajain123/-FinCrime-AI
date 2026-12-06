@@ -1,0 +1,1 @@
+import {Search as Icon} from "lucide-react";export default function Search({value,onChange,placeholder="Search..."}:{value:string;onChange:(s:string)=>void;placeholder?:string}){return <label className="search"><Icon size={15}/><input value={value} onChange={e=>onChange(e.target.value)} placeholder={placeholder}/></label>}

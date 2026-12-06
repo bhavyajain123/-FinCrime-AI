@@ -1,0 +1,16 @@
+{
+  "name": "financial-crime-detection-system",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "dev": "turbo run dev",
+    "streaming:build": "pnpm --filter financial-crime-streaming build",
+    "rules:build": "pnpm --filter financial-crime-rule-engine build"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13"
+  }
+}

@@ -1,0 +1,1 @@
+import type {Transaction} from '../../types/domain';export const filterTransactions=(rows:Transaction[],q:string)=>rows.filter(t=>(t.id+t.customer+t.country+t.channel).toLowerCase().includes(q.toLowerCase()));

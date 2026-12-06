@@ -1,0 +1,1 @@
+export default function KeyValue({label,value}:{label:string;value:string}){return <div style={{display:'flex',justifyContent:'space-between',gap:12,fontSize:10,padding:'7px 0'}}><span style={{color:'#8c9bb0'}}>{label}</span><b>{value}</b></div>}

@@ -1,0 +1,1 @@
+export default function Progress({value}:{value:number}){return <div style={{height:6,background:'#27364b',borderRadius:8,overflow:'hidden'}}><div style={{height:6,width:`${Math.min(100,Math.max(0,value))}%`,background:'#65a9ff'}}/></div>}

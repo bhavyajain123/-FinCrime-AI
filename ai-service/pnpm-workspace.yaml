@@ -1,0 +1,7 @@
+
+packages:
+  - "streaming"
+  - "rule-engine"
+  - "backend"
+  - "frontend"
+  - "shared"

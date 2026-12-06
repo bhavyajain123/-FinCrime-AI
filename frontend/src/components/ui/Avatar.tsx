@@ -1,0 +1,1 @@
+export default function Avatar({label}:{label:string}){return <span style={{display:'inline-grid',placeItems:'center',width:30,height:30,borderRadius:'50%',background:'#23446e',color:'#c4e0ff'}}>{label.slice(0,2).toUpperCase()}</span>}

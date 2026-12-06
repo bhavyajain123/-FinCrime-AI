@@ -1,0 +1,1 @@
+import type {ReactNode} from "react";export default function Table({heads,children}:{heads:string[];children:ReactNode}){return <div className="table-wrap"><table><thead><tr>{heads.map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{children}</tbody></table></div>}

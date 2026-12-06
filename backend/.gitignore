@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+
+.env
+.env.*
+!.env.example
+
+uploads/evidence/
+
+sample-evidence.csv
+downloaded-evidence.csv
+
+*.log

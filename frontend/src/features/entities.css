@@ -1,0 +1,151 @@
+.entity-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.entity-summary-card {
+  padding: 16px;
+  background: #111e30;
+  border: 1px solid #293c53;
+  border-radius: 9px;
+}
+
+.entity-summary-card span {
+  display: block;
+  color: #8fa1ba;
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.entity-summary-card strong {
+  color: #e5edf8;
+  font-size: 21px;
+}
+
+.entity-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.entity-filters select {
+  background: #0d1929;
+  border: 1px solid #30445d;
+  color: #cbd9eb;
+  border-radius: 6px;
+  padding: 9px 11px;
+  font-size: 11px;
+  outline: none;
+}
+
+.entity-state {
+  padding: 32px 16px;
+  text-align: center;
+  color: #91a4be;
+  font-size: 12px;
+}
+
+.entity-error {
+  color: #ffadb5;
+}
+
+.entity-empty {
+  padding: 30px !important;
+  text-align: center;
+  color: #91a4be !important;
+}
+
+.entity-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0 3px;
+  color: #8fa3bd;
+  font-size: 11px;
+}
+
+.entity-pagination div {
+  display: flex;
+  gap: 8px;
+}
+
+.entity-pagination button {
+  background: #172940;
+  border: 1px solid #354a64;
+  color: #dce7f5;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.entity-pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.entity-profile-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.entity-profile-heading h3 {
+  color: #e5edf8;
+  font-size: 17px;
+  margin: 0 0 6px;
+}
+
+.entity-profile-heading span {
+  color: #8fa3bd;
+  font-size: 11px;
+}
+
+.entity-details {
+  overflow-wrap: anywhere;
+}
+
+.entity-details span {
+  color: #8fa3bd;
+}
+
+.entity-details b {
+  color: #e5edf8;
+}
+
+.entity-disclaimer {
+  margin-top: 20px;
+  padding: 11px;
+  background: #0d1929;
+  border: 1px solid #293c53;
+  border-radius: 7px;
+  color: #90a5bf;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+@media (max-width: 760px) {
+  .entity-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .entity-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .entity-filters select {
+    width: 100%;
+  }
+
+  .entity-pagination {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+}

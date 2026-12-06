@@ -1,0 +1,42 @@
+
+{
+  "title": "Financial Crime Detection Dashboard",
+  "tags": ["fraud", "aml", "monitoring"],
+  "timezone": "browser",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "rate(http_requests_total[5m])"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": 2,
+      "title": "Model Prediction Count",
+      "type": "timeseries",
+      "targets": [
+        {
+          "expr": "model_predictions_total"
+        }
+      ],
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      }
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

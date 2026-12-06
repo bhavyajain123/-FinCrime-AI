@@ -1,0 +1,515 @@
+.network-page {
+  width: 100%;
+  color: #e5edf8;
+}
+
+.network-controls {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px;
+  margin-bottom: 16px;
+  background: #111e30;
+  border: 1px solid #293c53;
+  border-radius: 9px;
+}
+
+.network-control-field {
+  display: grid;
+  gap: 7px;
+  min-width: 270px;
+}
+
+.network-control-field label {
+  color: #91a5be;
+  font-size: 10px;
+}
+
+.network-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  background: #0d1929;
+  border: 1px solid #30445d;
+  border-radius: 6px;
+  color: #91a5be;
+}
+
+.network-select-wrap select,
+.network-control-field > select {
+  height: 37px;
+  width: 100%;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #dce7f5;
+  font-size: 11px;
+}
+
+.network-control-field > select {
+  padding: 0 10px;
+  background: #0d1929;
+  border: 1px solid #30445d;
+  border-radius: 6px;
+  width: 130px;
+}
+
+.network-select-wrap select option,
+.network-control-field select option {
+  background: #111e30;
+}
+
+.network-depth-field {
+  min-width: 130px;
+}
+
+.network-refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 37px;
+  padding: 0 13px;
+  border: 1px solid #355274;
+  border-radius: 7px;
+  background: #173251;
+  color: #c8dcf5;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.network-refresh:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.network-spinning {
+  animation: network-spin 1s linear infinite;
+}
+
+@keyframes network-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.network-root-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  margin-bottom: 16px;
+  background: #111e30;
+  border: 1px solid #293c53;
+  border-radius: 8px;
+}
+
+.network-root-info span:first-child {
+  display: block;
+  font-size: 9px;
+  color: #82a9dc;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.network-root-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.network-root-info small {
+  display: block;
+  color: #859ab4;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.network-risk {
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.network-risk.low {
+  color: #76d6a3;
+  background: #153c32;
+}
+
+.network-risk.medium {
+  color: #e8c36e;
+  background: #47391e;
+}
+
+.network-risk.high {
+  color: #f4a45b;
+  background: #4a301d;
+}
+
+.network-risk.critical {
+  color: #ff8e9a;
+  background: #4a2633;
+}
+
+.network-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.network-stat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px;
+  background: #111e30;
+  border: 1px solid #293c53;
+  border-radius: 8px;
+  color: #91b8eb;
+}
+
+.network-stat div {
+  min-width: 0;
+}
+
+.network-stat span {
+  display: block;
+  color: #899db8;
+  font-size: 9px;
+  margin-bottom: 5px;
+}
+
+.network-stat strong {
+  color: #e5edf8;
+  font-size: 19px;
+}
+
+.network-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 265px;
+  gap: 15px;
+  align-items: start;
+}
+
+.network-workspace > * {
+  min-width: 0;
+}
+
+.network-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  padding: 0 0 13px;
+}
+
+.network-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a8b9ce;
+  font-size: 10px;
+}
+
+.network-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.network-dot.customer,
+.network-node.customer circle {
+  background: #4f8ed8;
+  fill: #24588c;
+}
+
+.network-dot.account,
+.network-node.account circle {
+  background: #46b99b;
+  fill: #1b6859;
+}
+
+.network-dot.transaction,
+.network-node.transaction circle {
+  background: #d7ac5d;
+  fill: #76541f;
+}
+
+.network-dot.fraud_assessment,
+.network-node.fraud_assessment circle {
+  background: #e47783;
+  fill: #813d4b;
+}
+
+.network-dot.aml_review,
+.network-node.aml_review circle {
+  background: #aa8de6;
+  fill: #57417e;
+}
+
+.network-graph-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #263a52;
+  border-radius: 8px;
+  background-color: #0b1726;
+  background-image: radial-gradient(#263950 0.8px, transparent 0.8px);
+  background-size: 19px 19px;
+}
+
+.network-graph {
+  display: block;
+  width: 100%;
+  min-width: 850px;
+  height: auto;
+}
+
+.network-edge {
+  stroke: #526b87;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.network-graph marker path {
+  fill: #7893b3;
+}
+
+.network-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.network-node circle {
+  stroke: #7797bd;
+  stroke-width: 1.4;
+  transition: stroke-width 0.15s, filter 0.15s;
+}
+
+.network-node:hover circle,
+.network-node.selected circle,
+.network-node:focus circle {
+  stroke: #e1edff;
+  stroke-width: 3;
+  filter: brightness(1.25);
+}
+
+.network-node-label {
+  fill: #e5edf8;
+  font-size: 12px;
+  font-weight: 600;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.network-node-type {
+  fill: #9db0c8;
+  font-size: 10px;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.network-relationship-list {
+  margin-top: 18px;
+}
+
+.network-relationship-list h3 {
+  font-size: 12px;
+  margin: 0 0 10px;
+}
+
+.network-relationship-list > p {
+  color: #899db8;
+  font-size: 11px;
+}
+
+.network-relationship {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 7px;
+  background: #0d1929;
+  border: 1px solid #273b53;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.network-relationship span {
+  color: #c1d0e3;
+  overflow-wrap: anywhere;
+}
+
+.network-relationship b {
+  color: #8eb9ed;
+  font-size: 9px;
+  text-align: center;
+}
+
+.network-details {
+  padding: 16px;
+  background: #111e30;
+  border: 1px solid #293c53;
+  border-radius: 9px;
+}
+
+.network-details-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid #293c53;
+}
+
+.network-details-heading h2 {
+  font-size: 13px;
+  margin: 0;
+}
+
+.network-details-heading span {
+  color: #86aee0;
+  font-size: 9px;
+}
+
+.network-details h3 {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  margin: 16px 0 7px;
+}
+
+.network-node-id {
+  color: #8297b2;
+  font-size: 9px;
+  overflow-wrap: anywhere;
+}
+
+.network-properties {
+  display: grid;
+  margin-top: 15px;
+}
+
+.network-properties > div {
+  display: grid;
+  gap: 5px;
+  padding: 11px 0;
+  border-top: 1px solid #263950;
+}
+
+.network-properties span {
+  color: #879bb5;
+  font-size: 10px;
+}
+
+.network-properties strong {
+  color: #e0e9f5;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.network-state {
+  padding: 36px 15px;
+  text-align: center;
+  color: #91a4be;
+  font-size: 12px;
+}
+
+.network-error {
+  color: #ffadb5;
+}
+
+@media (max-width: 1100px) {
+  .network-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .network-workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .network-controls {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .network-control-field,
+  .network-depth-field,
+  .network-control-field > select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .network-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .network-root-info {
+    align-items: flex-start;
+  }
+
+  .network-relationship {
+    grid-template-columns: 1fr;
+  }
+}
+/* Interactive graph highlighting */
+
+.network-edge {
+  transition: stroke 0.2s ease, stroke-width 0.2s ease, opacity 0.2s ease;
+}
+
+.network-edge.is-active {
+  stroke: #75baff;
+  stroke-width: 3;
+  opacity: 1;
+}
+
+.network-edge.is-dimmed {
+  opacity: 0.12;
+}
+
+.network-node {
+  transition: opacity 0.2s ease;
+}
+
+.network-node.is-connected circle {
+  stroke: #78baff;
+  stroke-width: 2.5;
+  filter: brightness(1.2);
+}
+
+.network-node.selected circle {
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  filter: brightness(1.35);
+}
+
+.network-node.is-dimmed {
+  opacity: 0.18;
+}
+
+.network-node:focus-visible circle {
+  stroke: #ffffff;
+  stroke-width: 3.5;
+  filter: brightness(1.4);
+}
+
+.network-relationship {
+  transition: opacity 0.2s ease, border-color 0.2s ease;
+}
+
+.network-relationship.is-related {
+  border-color: #477fb4;
+  background: #142943;
+}
+
+.network-relationship.is-muted {
+  opacity: 0.35;
+}

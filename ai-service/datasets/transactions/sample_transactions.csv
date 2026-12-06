@@ -1,0 +1,8 @@
+
+transaction_id,customer_id,account_id,amount,currency,transaction_type,channel,country,is_fraud,is_aml
+TX001,C001,A001,1500,INR,transfer,mobile,IN,0,0
+TX002,C002,A002,95000,INR,withdrawal,atm,IN,1,0
+TX003,C003,A003,2500,INR,payment,web,IN,0,0
+TX004,C004,A004,180000,INR,transfer,mobile,AE,1,1
+TX005,C001,A001,5000,INR,deposit,web,IN,0,0
+TX006,C005,A005,88000,INR,transfer,mobile,IN,0,1

@@ -1,0 +1,1 @@
+import type {ButtonHTMLAttributes,ReactNode} from "react";export default function Button({children,variant="secondary",...props}:ButtonHTMLAttributes<HTMLButtonElement>&{variant?:"primary"|"secondary"|"danger";children:ReactNode}){return <button className={`btn btn-${variant}`} {...props}>{children}</button>}

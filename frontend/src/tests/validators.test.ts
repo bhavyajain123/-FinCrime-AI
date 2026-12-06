@@ -1,0 +1,1 @@
+import {describe,it,expect} from 'vitest';import {isValidEmail,isPositive} from '../utils/validators';describe('validators',()=>{it('validates email',()=>expect(isValidEmail('a@b.com')).toBe(true));it('checks positive values',()=>expect(isPositive(3)).toBe(true))});

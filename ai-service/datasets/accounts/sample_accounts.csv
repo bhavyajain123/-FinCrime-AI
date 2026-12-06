@@ -1,0 +1,7 @@
+
+account_id,customer_id,account_type,status,is_dormant
+A001,C001,SAVINGS,ACTIVE,false
+A002,C002,CURRENT,ACTIVE,false
+A003,C003,SAVINGS,ACTIVE,false
+A004,C004,CURRENT,ACTIVE,false
+A005,C005,SAVINGS,ACTIVE,true

@@ -1,0 +1,7 @@
+
+customer_id,name,country,risk_category,is_active
+C001,Customer One,IN,LOW,true
+C002,Customer Two,IN,HIGH,true
+C003,Customer Three,IN,LOW,true
+C004,Customer Four,AE,HIGH,true
+C005,Customer Five,IN,MEDIUM,true

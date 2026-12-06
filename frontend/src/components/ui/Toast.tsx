@@ -1,0 +1,1 @@
+import {useEffect} from "react";import {useToastStore} from "../../store/useToastStore";export default function Toast(){const {message,clear}=useToastStore();useEffect(()=>{if(message){const t=setTimeout(clear,2500);return()=>clearTimeout(t)}},[message,clear]);return message?<div className="toast">{message}</div>:null}

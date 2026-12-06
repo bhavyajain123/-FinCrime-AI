@@ -1,0 +1,1 @@
+import {describe,it,expect} from 'vitest';import {riskFromScore} from '../utils/risk';describe('riskFromScore',()=>{it('maps score bands',()=>{expect(riskFromScore(95)).toBe('Critical');expect(riskFromScore(75)).toBe('High');expect(riskFromScore(45)).toBe('Medium');expect(riskFromScore(10)).toBe('Low')})});

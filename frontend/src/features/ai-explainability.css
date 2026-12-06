@@ -1,0 +1,583 @@
+.explain-filters {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.explain-filters label {
+  display: grid;
+  gap: 6px;
+  color: var(--text-muted, #9ca3af);
+  font-size: 12px;
+}
+
+.explain-filters select {
+  min-width: 145px;
+  padding: 9px 12px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 8px;
+  background: var(--surface, #151b26);
+  color: inherit;
+}
+
+.explain-coverage {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 14px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 9px;
+  color: var(--text-muted, #9ca3af);
+  font-size: 13px;
+}
+
+.explain-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.explain-metric {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 12px;
+  background: var(--surface, #151b26);
+}
+
+.explain-metric-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted, #9ca3af);
+  font-size: 12px;
+}
+
+.explain-metric strong {
+  display: block;
+  margin: 13px 0 5px;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.explain-metric small,
+.explain-note {
+  color: var(--text-muted, #9ca3af);
+  font-size: 12px;
+}
+
+.explain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.explain-probability {
+  margin: 12px 0;
+}
+
+.explain-probability > div:first-child,
+.explain-factor-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+.explain-track {
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--border, #303746);
+}
+
+.explain-track > div {
+  height: 100%;
+  border-radius: inherit;
+  background: #4f8cff;
+  transition: width 0.25s ease;
+}
+
+.explain-track > .factor-up {
+  background: #ef6464;
+}
+
+.explain-track > .factor-down {
+  background: #31b98a;
+}
+
+.explain-factors {
+  display: grid;
+  gap: 16px;
+}
+
+.explain-factor-label span {
+  overflow-wrap: anywhere;
+}
+
+.explain-empty {
+  padding: 12px 0;
+  color: var(--text-muted, #9ca3af);
+  font-size: 13px;
+}
+
+.explain-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.explain-table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.explain-table th,
+.explain-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border, #303746);
+  text-align: left;
+}
+
+.explain-table th {
+  color: var(--text-muted, #9ca3af);
+  font-weight: 600;
+}
+
+.explain-model-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.explain-model-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.explain-model-summary strong {
+  margin-left: auto;
+  font-size: 17px;
+}
+
+@media (max-width: 1000px) {
+  .explain-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .explain-grid,
+  .explain-model-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .explain-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .explain-metric {
+    padding: 13px;
+  }
+
+  .explain-metric strong {
+    font-size: 22px;
+  }
+}
+
+.shap-expand-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 7px;
+  background: var(--surface, #151b26);
+  color: inherit;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.shap-expand-button:hover {
+  border-color: #4f8cff;
+  background: rgba(79, 140, 255, 0.1);
+}
+
+.shap-expanded-row > td {
+  padding: 0 !important;
+  background: rgba(79, 140, 255, 0.035);
+}
+
+.shap-expanded-content {
+  padding: 20px;
+  white-space: normal;
+}
+
+.shap-transaction-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.shap-transaction-heading h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+}
+
+.shap-transaction-heading p {
+  margin: 0;
+  color: var(--text-muted, #9ca3af);
+  font-size: 12px;
+}
+
+.shap-model-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.shap-detail {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 10px;
+  background: var(--surface, #151b26);
+}
+
+.shap-detail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.shap-detail h4 {
+  margin: 0;
+  font-size: 14px;
+}
+
+.shap-detail h5 {
+  margin: 20px 0 14px;
+  font-size: 12px;
+  color: var(--text-muted, #9ca3af);
+}
+
+.shap-model-info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.shap-model-info > div {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px;
+  border-radius: 7px;
+  background: rgba(128, 128, 128, 0.07);
+}
+
+.shap-model-info span {
+  color: var(--text-muted, #9ca3af);
+  font-size: 11px;
+}
+
+.shap-model-info strong {
+  overflow-wrap: anywhere;
+  font-size: 11px;
+}
+
+.shap-factor-list {
+  display: grid;
+  gap: 15px;
+}
+
+.shap-factor {
+  min-width: 0;
+}
+
+.shap-factor-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.shap-factor-top span {
+  overflow-wrap: anywhere;
+}
+
+.shap-factor-top strong {
+  white-space: nowrap;
+}
+
+.shap-direction-up,
+.shap-direction-down {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+}
+
+.shap-direction-up {
+  color: #ef7777;
+}
+
+.shap-direction-down {
+  color: #31b98a;
+}
+
+.shap-analysis-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--border, #303746);
+  color: var(--text-muted, #9ca3af);
+  font-size: 11px;
+}
+
+@media (max-width: 850px) {
+  .shap-model-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .shap-model-info {
+    grid-template-columns: 1fr;
+  }
+
+  .shap-expanded-content {
+    padding: 12px;
+  }
+}
+
+
+
+/* SHAP waterfall chart */
+
+.waterfall-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px;
+  border: 1px solid var(--border, #303746);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.waterfall-list {
+  display: grid;
+  gap: 16px;
+}
+
+.waterfall-item {
+  min-width: 0;
+}
+
+.waterfall-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 7px;
+  font-size: 12px;
+}
+
+.waterfall-label span {
+  overflow-wrap: anywhere;
+}
+
+.waterfall-track {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--border, #303746);
+}
+
+.waterfall-track > div {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  min-width: 2px;
+  border-radius: 20px;
+}
+
+.waterfall-positive {
+  background: #ef6464;
+}
+
+.waterfall-negative {
+  background: #31b98a;
+}
+
+.waterfall-item small {
+  display: block;
+  margin-top: 5px;
+  color: var(--text-muted, #9ca3af);
+  font-size: 10px;
+}
+
+.shap-waterfall-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.shap-report-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.shap-print-report {
+  display: none;
+}
+
+/* Professional PDF investigation report */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .shap-print-report,
+  .shap-print-report * {
+    visibility: visible !important;
+  }
+
+  .shap-print-report {
+    display: block !important;
+    position: absolute !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    background: #fff !important;
+    color: #172033 !important;
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+  }
+
+  .shap-print-report h1 {
+    margin: 0 0 8px;
+    color: #142c50 !important;
+    font-size: 23px;
+  }
+
+  .shap-print-report h2 {
+    margin: 22px 0 10px;
+    padding-bottom: 7px;
+    border-bottom: 2px solid #254b7a;
+    color: #142c50 !important;
+    font-size: 15px;
+  }
+
+  .shap-print-report h3 {
+    color: #142c50 !important;
+  }
+
+  .shap-print-report p {
+    margin: 7px 0;
+    line-height: 1.5;
+  }
+
+  .shap-print-report .shap-detail {
+    margin: 12px 0;
+    padding: 12px;
+    border: 1px solid #d6deea !important;
+    background: #fff !important;
+    color: #172033 !important;
+    break-inside: avoid;
+  }
+
+  .shap-print-report .shap-waterfall-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+
+  .shap-print-report .waterfall-track {
+    background: #e5e9f0 !important;
+  }
+
+  .shap-print-report .shap-model-info > div {
+    background: #f1f4f8 !important;
+  }
+
+  .shap-print-report .shap-factor-top,
+  .shap-print-report .shap-model-info strong,
+  .shap-print-report .waterfall-label,
+  .shap-print-report .waterfall-summary {
+    color: #172033 !important;
+  }
+
+  .shap-print-report .shap-analysis-footer,
+  .shap-print-report .explain-note,
+  .shap-print-report .shap-direction-up,
+  .shap-print-report .shap-direction-down {
+    color: #475569 !important;
+  }
+
+  .shap-print-report .waterfall-item,
+  .shap-print-report .shap-detail {
+    break-inside: avoid;
+  }
+
+  .shap-print-report .shap-waterfall-grid {
+    break-inside: auto;
+  }
+
+  .shap-print-report .shap-detail-heading {
+    break-after: avoid;
+  }
+
+  .shap-print-report .waterfall-track > div {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .shap-print-report .shap-direction-up,
+  .shap-print-report .shap-direction-down,
+  .shap-print-report .waterfall-positive,
+  .shap-print-report .waterfall-negative {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+}
+
+@media (max-width: 850px) {
+  .shap-waterfall-grid {
+    grid-template-columns: 1fr;
+  }
+}
