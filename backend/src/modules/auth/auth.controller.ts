@@ -1,5 +1,22 @@
+
 import type { RequestHandler } from "express";
-import { loginUser, getUserProfile } from "./auth.service.js";
+import {
+  loginUser,
+  registerUser,
+  getUserProfile,
+} from "./auth.service.js";
+
+export const register: RequestHandler = async (req, res) => {
+  const { name, email, password } = req.body;
+
+  const result = await registerUser(name, email, password);
+
+  res.status(201).json({
+    success: true,
+    message: "Account created successfully",
+    data: result,
+  });
+};
 
 export const login: RequestHandler = async (req, res) => {
   const { email, password } = req.body;
