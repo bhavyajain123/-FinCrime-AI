@@ -1,3 +1,4 @@
+
 import { signInWithCustomToken, signOut } from "firebase/auth";
 import { auth } from "../config/firebase";
 import { api } from "./api";
@@ -12,7 +13,7 @@ interface BackendUser {
   role: BackendRole;
 }
 
-interface LoginResponse {
+interface AuthResponse {
   customToken: string;
   user: BackendUser;
 }
@@ -32,18 +33,32 @@ const mapUser = (user: BackendUser): User => {
   };
 };
 
+const completeSignIn = async (data: AuthResponse): Promise<User> => {
+  await signInWithCustomToken(auth, data.customToken);
+  return mapUser(data.user);
+};
+
 export const authService = {
   login: async (email: string, password: string): Promise<User> => {
-    const response = await api.post<{ data: LoginResponse }>(
+    const response = await api.post<{ data: AuthResponse }>(
       "/auth/login",
       { email, password }
     );
 
-    const { customToken, user } = response.data.data;
+    return completeSignIn(response.data.data);
+  },
 
-    await signInWithCustomToken(auth, customToken);
+  register: async (
+    name: string,
+    email: string,
+    password: string
+  ): Promise<User> => {
+    const response = await api.post<{ data: AuthResponse }>(
+      "/auth/register",
+      { name, email, password }
+    );
 
-    return mapUser(user);
+    return completeSignIn(response.data.data);
   },
 
   me: async (): Promise<User> => {

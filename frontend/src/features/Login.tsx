@@ -1,11 +1,10 @@
 
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import {useState} from "react";
 import axios from "axios";
-import { ShieldCheck } from "lucide-react";
-
-import { useAppStore } from "../store/useAppStore";
-import { authService } from "../services/authService";
+import {ShieldCheck} from "lucide-react";
+import {Link, useNavigate} from "react-router-dom";
+import {useAppStore} from "../store/useAppStore";
+import {authService} from "../services/authService";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -27,34 +26,40 @@ export default function Login() {
 
       setUser(user);
       nav("/dashboard", { replace: true });
-} catch (err) {
-  console.error("LOGIN ERROR:", {
-    message: err instanceof Error ? err.message : String(err),
-    code: err && typeof err === "object" && "code" in err
-      ? err.code
-      : "unknown",
-  });
 
-  if (axios.isAxiosError(err)) {
-    setError(err.response?.data?.message || "Login failed");
-  } else if (err instanceof Error && "code" in err) {
-    const code = (err as Error & { code: string }).code;
+    } catch (err) {
+      console.error("LOGIN ERROR:", {
+        message: err instanceof Error ? err.message : String(err),
+        code:
+          err && typeof err === "object" && "code" in err
+            ? err.code
+            : "unknown",
+      });
 
-    const messages: Record<string, string> = {
-      "auth/invalid-credential": "Invalid email or password",
-      "auth/user-not-found": "Account not found",
-      "auth/wrong-password": "Invalid email or password",
-      "auth/too-many-requests": "Too many attempts. Try again later",
-      "auth/network-request-failed": "Firebase network connection failed",
-    };
+      if (axios.isAxiosError(err)) {
+        setError(err.response?.data?.message || "Login failed");
 
-    setError(messages[code] || `${code}: ${err.message}`);
-  } else {
-    setError(err instanceof Error ? err.message : "Login failed");
-  }
-} finally {
-  setLoading(false);
-}
+      } else if (err instanceof Error && "code" in err) {
+        const code = (err as Error & { code: string }).code;
+
+        const messages: Record<string, string> = {
+          "auth/invalid-credential": "Invalid email or password",
+          "auth/user-not-found": "Account not found",
+          "auth/wrong-password": "Invalid email or password",
+          "auth/too-many-requests": "Too many attempts. Try again later",
+          "auth/network-request-failed":
+            "Firebase network connection failed",
+        };
+
+        setError(messages[code] || `${code}: ${err.message}`);
+
+      } else {
+        setError(err instanceof Error ? err.message : "Login failed");
+      }
+
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -101,6 +106,11 @@ export default function Login() {
         >
           {loading ? "Signing in..." : "Sign in"}
         </button>
+
+        <p className="signup-link">
+          Don't have an account?{" "}
+          <Link to="/signup">Create an account</Link>
+        </p>
       </form>
     </div>
   );
