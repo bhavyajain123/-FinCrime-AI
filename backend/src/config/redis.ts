@@ -21,6 +21,10 @@ export const createRedisConnection = () => {
 
 export const redis = createRedisConnection();
 
+redis.on("error", (error) => {
+  logger.error("Redis connection error", { error });
+});
+
 export const connectRedis = async () => {
   if (redis.status === "wait") {
     await redis.connect();

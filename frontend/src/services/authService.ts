@@ -1,7 +1,7 @@
 
 import { signInWithCustomToken, signOut } from "firebase/auth";
 import { auth } from "../config/firebase";
-import { api } from "./api";
+import { api, AUTH_TIMEOUT } from "./api";
 import type { User } from "../types/domain";
 
 type BackendRole = "admin" | "analyst" | "investigator";
@@ -42,7 +42,8 @@ export const authService = {
   login: async (email: string, password: string): Promise<User> => {
     const response = await api.post<{ data: AuthResponse }>(
       "/auth/login",
-      { email, password }
+      { email, password },
+      { timeout: AUTH_TIMEOUT }
     );
 
     return completeSignIn(response.data.data);
@@ -55,7 +56,8 @@ export const authService = {
   ): Promise<User> => {
     const response = await api.post<{ data: AuthResponse }>(
       "/auth/register",
-      { name, email, password }
+      { name, email, password },
+      { timeout: AUTH_TIMEOUT }
     );
 
     return completeSignIn(response.data.data);
