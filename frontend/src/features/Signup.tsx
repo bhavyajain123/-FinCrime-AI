@@ -6,6 +6,7 @@ import { ShieldCheck } from "lucide-react";
 
 import { useAppStore } from "../store/useAppStore";
 import { authService } from "../services/authService";
+import { getApiErrorMessage } from "../services/api";
 
 export default function Signup() {
   const [name, setName] = useState("");
@@ -53,7 +54,7 @@ export default function Signup() {
       });
 
       if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.message || "Account creation failed");
+        setError(getApiErrorMessage(err, "Account creation failed"));
       } else if (err instanceof Error && "code" in err) {
         setError("Firebase authentication failed. Please try again.");
       } else {

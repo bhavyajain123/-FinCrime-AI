@@ -5,6 +5,7 @@ import {ShieldCheck} from "lucide-react";
 import {Link, useNavigate} from "react-router-dom";
 import {useAppStore} from "../store/useAppStore";
 import {authService} from "../services/authService";
+import {getApiErrorMessage} from "../services/api";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -37,7 +38,7 @@ export default function Login() {
       });
 
       if (axios.isAxiosError(err)) {
-        setError(err.response?.data?.message || "Login failed");
+        setError(getApiErrorMessage(err, "Login failed"));
 
       } else if (err instanceof Error && "code" in err) {
         const code = (err as Error & { code: string }).code;
