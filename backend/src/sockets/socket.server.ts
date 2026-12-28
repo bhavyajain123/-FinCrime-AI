@@ -5,6 +5,7 @@ import jwt from "jsonwebtoken";
 import { Redis } from "ioredis";
 
 import { env } from "../config/env.js";
+import { allowedOrigins } from "../config/cors.js";
 import { redis } from "../config/redis.js";
 import User from "../modules/users/User.model.js";
 import { logger } from "../utils/logger.js";
@@ -34,7 +35,7 @@ export const initializeSocketServer = async (
 
     const socketServer = new Server(httpServer, {
       cors: {
-        origin: env.CLIENT_URL.split(",").map((url) => url.trim()),
+        origin: allowedOrigins,
         credentials: true,
       },
     });
