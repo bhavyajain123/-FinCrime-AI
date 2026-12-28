@@ -3,7 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
 
-import {env} from "./config/env.js";
+import {allowedOrigins} from "./config/cors.js";
 
 import authRoutes from "./modules/auth/auth.routes.js";
 import customerRoutes from "./modules/customers/customer.routes.js";
@@ -28,7 +28,7 @@ app.use(helmet());
 
 app.use(
   cors({
-    origin: env.CLIENT_URL.split(",").map((url) => url.trim()),
+    origin: allowedOrigins,
     credentials: true
   })
 );
