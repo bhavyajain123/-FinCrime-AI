@@ -1,6 +1,6 @@
-﻿import { useState } from "react";
+import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Bell, CheckCheck, RefreshCw } from "lucide-react";
+import { Bell, CheckCheck, RefreshCw, ShieldAlert, Wallet, FileText, Activity } from "lucide-react";
 
 import PageHeader from "../components/ui/PageHeader";
 import Panel from "../components/ui/Panel";
@@ -13,6 +13,9 @@ import {
 import "./notifications.css";
 
 const PAGE_SIZE = 10;
+
+type ReadFilter = "all" | "unread" | "read";
+type TypeFilter = "all" | NotificationType;
 
 const typeLabels: Record<NotificationType, string> = {
   fraud: "Fraud",
@@ -28,28 +31,43 @@ const formatDate = (value: string) => {
   return Number.isNaN(date.getTime())
     ? "Date unavailable"
     : date.toLocaleString("en-IN", {
-        dateStyle: "medium",
-        timeStyle: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
       });
+};
+
+const errorMessage = (error: unknown) => {
+  if (error && typeof error === "object" && "response" in error) {
+    const response = (
+      error as { response?: { data?: { message?: string } } }
+    ).response;
+    if (response?.data?.message) return response.data.message;
+  }
+  return error instanceof Error ? error.message : "Something went wrong.";
+};
+
+const TypeIcon = ({ type }: { type: NotificationType }) => {
+  if (type === "fraud" || type === "alert") return <ShieldAlert size={17} />;
+  if (type === "transaction") return <Wallet size={17} />;
+  if (type === "aml" || type === "case") return <FileText size={17} />;
+  return <Activity size={17} />;
 };
 
 export default function Notifications() {
   const [page, setPage] = useState(1);
-  const [readFilter, setReadFilter] = useState("all");
-  const [typeFilter, setTypeFilter] = useState("all");
-
+  const [readFilter, setReadFilter] = useState<ReadFilter>("all");
+  const [typeFilter, setTypeFilter] = useState<TypeFilter>("all");
   const queryClient = useQueryClient();
   const toast = useToastStore((state) => state.show);
 
   const filters = {
     page,
     limit: PAGE_SIZE,
-    ...(readFilter === "all"
-      ? {}
-      : { isRead: readFilter === "read" }),
-    ...(typeFilter === "all"
-      ? {}
-      : { type: typeFilter as NotificationType }),
+    ...(readFilter === "all" ? {} : { isRead: readFilter === "read" }),
+    ...(typeFilter === "all" ? {} : { type: typeFilter }),
   };
 
   const notificationsQuery = useQuery({
@@ -66,23 +84,20 @@ export default function Notifications() {
     retry: 1,
   });
 
-  const refresh = async () => {
-    await queryClient.invalidateQueries({
-      queryKey: ["notifications"],
-    });
-
-    await queryClient.invalidateQueries({
-      queryKey: ["notifications-unread-count"],
-    });
+  const refreshNotifications = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["notifications"] }),
+      queryClient.invalidateQueries({ queryKey: ["notifications-unread-count"] }),
+    ]);
   };
 
   const markReadMutation = useMutation({
     mutationFn: notificationService.markAsRead,
     onSuccess: async () => {
       toast("Notification marked as read");
-      await refresh();
+      await refreshNotifications();
     },
-    onError: () => toast("Unable to update notification"),
+    onError: (error) => toast(errorMessage(error)),
   });
 
   const markAllMutation = useMutation({
@@ -90,15 +105,16 @@ export default function Notifications() {
     onSuccess: async (result) => {
       toast(`${result.modifiedCount} notifications marked as read`);
       setPage(1);
-      await refresh();
+      await refreshNotifications();
     },
-    onError: () => toast("Unable to update notifications"),
+    onError: (error) => toast(errorMessage(error)),
   });
 
   const result = notificationsQuery.data;
   const notifications = result?.notifications ?? [];
+  const pagination = result?.pagination;
+  const totalPages = pagination?.totalPages ?? 1;
   const unreadCount = unreadQuery.data ?? result?.unreadCount ?? 0;
-  const totalPages = result?.pagination.totalPages ?? 1;
 
   return (
     <div className="notifications-page">
@@ -108,24 +124,22 @@ export default function Notifications() {
       />
 
       <div className="notifications-summary">
-        <div className="notifications-card">
+        <div className="notifications-summary-card">
           <Bell size={19} />
           <div>
             <span>Unread notifications</span>
-            <strong>{unreadQuery.isLoading ? "..." : unreadCount}</strong>
+            <strong>{unreadQuery.isLoading ? "…" : unreadCount}</strong>
           </div>
         </div>
-
-        <div className="notifications-card">
-          <CheckCheck size={19} />
+        <div className="notifications-summary-card">
+          <Activity size={19} />
           <div>
-            <span>Total notifications</span>
-            <strong>{result?.pagination.total ?? 0}</strong>
+            <span>Total matching notifications</span>
+            <strong>{pagination?.total ?? 0}</strong>
           </div>
         </div>
-
-        <div className="notifications-card">
-          <Bell size={19} />
+        <div className="notifications-summary-card">
+          <CheckCheck size={19} />
           <div>
             <span>Current page</span>
             <strong>{page} / {totalPages}</strong>
@@ -135,15 +149,15 @@ export default function Notifications() {
 
       <Panel
         title="Notification inbox"
-        subtitle="Live notifications for your authenticated account."
+        subtitle="Live notifications for the authenticated user."
       >
         <div className="notifications-toolbar">
           <label>
-            Read status
+            <span>Read status</span>
             <select
               value={readFilter}
               onChange={(event) => {
-                setReadFilter(event.target.value);
+                setReadFilter(event.target.value as ReadFilter);
                 setPage(1);
               }}
             >
@@ -154,96 +168,85 @@ export default function Notifications() {
           </label>
 
           <label>
-            Notification type
+            <span>Notification type</span>
             <select
               value={typeFilter}
               onChange={(event) => {
-                setTypeFilter(event.target.value);
+                setTypeFilter(event.target.value as TypeFilter);
                 setPage(1);
               }}
             >
               <option value="all">All types</option>
               {Object.entries(typeLabels).map(([value, name]) => (
-                <option key={value} value={value}>
-                  {name}
-                </option>
+                <option key={value} value={value}>{name}</option>
               ))}
             </select>
           </label>
 
-          <div className="notifications-actions">
+          <div className="notifications-toolbar-actions">
             <button
               type="button"
-              onClick={() => void refresh()}
-              disabled={notificationsQuery.isFetching}
+              className="notifications-button secondary"
+              onClick={() => void refreshNotifications()}
+              disabled={notificationsQuery.isFetching || unreadQuery.isFetching}
             >
-              <RefreshCw size={14} />
+              <RefreshCw size={14} className={notificationsQuery.isFetching ? "notifications-spin" : ""} />
               Refresh
             </button>
-
             <button
               type="button"
-              className="primary"
+              className="notifications-button primary"
               onClick={() => markAllMutation.mutate()}
               disabled={unreadCount === 0 || markAllMutation.isPending}
             >
               <CheckCheck size={14} />
-              {markAllMutation.isPending
-                ? "Updating..."
-                : "Mark all as read"}
+              {markAllMutation.isPending ? "Updating..." : "Mark all as read"}
             </button>
           </div>
         </div>
 
         {notificationsQuery.isLoading ? (
-          <div className="notifications-state">
-            Loading notifications...
-          </div>
+          <div className="notifications-state">Loading notifications...</div>
         ) : notificationsQuery.isError ? (
-          <div className="notifications-state error">
-            {notificationsQuery.error instanceof Error
-              ? notificationsQuery.error.message
-              : "Unable to load notifications"}
-          </div>
+          <div className="notifications-state error">{errorMessage(notificationsQuery.error)}</div>
         ) : notifications.length === 0 ? (
-          <div className="notifications-state">
+          <div className="notifications-empty">
             <Bell size={25} />
             <strong>No notifications found</strong>
-            <span>Try changing the filters.</span>
+            <span>Try changing the filters or check again later.</span>
           </div>
         ) : (
           <div className="notifications-list">
-            {notifications.map((item) => (
+            {notifications.map((notification) => (
               <article
-                className={`notification-item ${
-                  item.isRead ? "read" : "unread"
-                }`}
-                key={item._id}
+                className={`notification-item ${notification.isRead ? "read" : "unread"}`}
+                key={notification._id}
               >
+                <div className={`notification-type-icon ${notification.type}`}>
+                  <TypeIcon type={notification.type} />
+                </div>
+
                 <div className="notification-content">
-                  <div className="notification-title">
-                    <strong>{item.title}</strong>
-                    <span>{item.isRead ? "Read" : "Unread"}</span>
+                  <div className="notification-title-row">
+                    <strong>{notification.title}</strong>
+                    <span className={`notification-read-state ${notification.isRead ? "read" : "unread"}`}>
+                      {notification.isRead ? "Read" : "Unread"}
+                    </span>
                   </div>
-
-                  <p>{item.message}</p>
-
+                  <p>{notification.message}</p>
                   <div className="notification-meta">
-                    <span>{typeLabels[item.type]}</span>
-                    <span>{formatDate(item.createdAt)}</span>
-                    {item.entityType && (
-                      <span>
-                        {item.entityType.replaceAll("_", " ")}
-                      </span>
-                    )}
+                    <span>{typeLabels[notification.type]}</span>
+                    <span>{formatDate(notification.createdAt)}</span>
+                    {notification.entityType && <span>Entity: {notification.entityType.replaceAll("_", " ")}</span>}
+                    {notification.entityId && <span className="notification-entity-id">ID: {notification.entityId}</span>}
                   </div>
                 </div>
 
-                {!item.isRead && (
+                {!notification.isRead && (
                   <button
                     type="button"
-                    className="mark-read"
-                    onClick={() => markReadMutation.mutate(item._id)}
+                    className="notifications-button mark-read"
+                    onClick={() => markReadMutation.mutate(notification._id)}
                     disabled={markReadMutation.isPending}
                   >
                     Mark as read
@@ -256,23 +259,21 @@ export default function Notifications() {
 
         <div className="notifications-pagination">
           <span>
-            {result?.pagination.total ?? 0} total notifications
+            {pagination?.total ?? 0} total notifications · Page {page} of {totalPages}
           </span>
-
           <div>
             <button
               type="button"
+              className="notifications-button secondary"
               onClick={() => setPage((current) => Math.max(1, current - 1))}
               disabled={page <= 1 || notificationsQuery.isFetching}
             >
               Previous
             </button>
-
             <button
               type="button"
-              onClick={() =>
-                setPage((current) => Math.min(totalPages, current + 1))
-              }
+              className="notifications-button secondary"
+              onClick={() => setPage((current) => Math.min(totalPages, current + 1))}
               disabled={page >= totalPages || notificationsQuery.isFetching}
             >
               Next
